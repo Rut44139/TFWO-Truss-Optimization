@@ -62,4 +62,6 @@ The new code maps discrete trial areas onto the allowable section list **before*
 - **Licensing:** `LICENSE_PENDING.md` is **not** a software license. Obtain agreement from all code rights holders and select an approved license before a public open-source release.
 - **Publication identifier:** After the repository is published, insert the actual GitHub release/commit identifier into the final manuscript's Code Availability statement. Do not use a placeholder URL.
 
+For operator-level differences between the authors' ICCM 2021 truss variant, the repaired legacy MATLAB source, and a later exposition of TFWO, consult [`docs/ALGORITHM_FIDELITY_AUDIT.md`](docs/ALGORITHM_FIDELITY_AUDIT.md). The documented differences have **not** been applied as new optimizer changes; the archived numerical results remain tied to the recorded source and random seeds.
+
 See [`docs/PREPUBLICATION_CHECKLIST.md`](docs/PREPUBLICATION_CHECKLIST.md), [`docs/MANUSCRIPT_CODE_CONSISTENCY.md`](docs/MANUSCRIPT_CODE_CONSISTENCY.md), and [`CHANGELOG.md`](CHANGELOG.md).
