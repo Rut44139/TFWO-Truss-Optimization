@@ -1,0 +1,12 @@
+.DS_Store
+__MACOSX/
+._*
+*.asv
+*.m~
+*.mex*
+*.mat
+*.fig
+*.mlx.autosave
+results/generated/
+*.tmp
+*.log

@@ -1,0 +1,36 @@
+{
+  "package": "TFWO benchmark results accompanying numerical manuscript revision",
+  "benchmarks": [
+    "10",
+    "25",
+    "200",
+    "72"
+  ],
+  "runs_per_benchmark": 20,
+  "data_source": "Author-supplied generated.rar, extracted without modifying run outputs",
+  "source_archive_sha256": "6c2e12bc216f73c1948187e7ee3c8c86d2d9c6685bb7f31ff8f7ac6fef8ba58a",
+  "numeric_source_file_hashes": {
+    "benchmarks/truss10.m": "8ecdedf59c3497450b72d0e3d4a4f7556168d6b3982cf9556bacc1a2ad919a5e",
+    "benchmarks/truss200.m": "56b99ab0ba70e16501a09064c28e27b19e516e0819d262a6e45dc68f264b63b6",
+    "benchmarks/truss25.m": "09e8da368236c70633fa91a5120404e8de9f4a04f2e8c1c8ad3dc91f87df3218",
+    "benchmarks/truss72.m": "df77b8af1420c8c9e2f51b94f5a86aa07b0e252b4072041a137be17d86797feb",
+    "run_benchmark.m": "eb3a28671cd6ee535103cf5a41ed8bdce60f3c10e5ae02c38a8be108ebd9f5b6",
+    "run_repeated_study.m": "159ebc8c03a7dfc78dba9f6cf2ec324d605b7ee3e1b10c44931982b72788288c",
+    "run_tests.m": "d21b3b1a46ad448272ade9cc7630cd00a7c117210bf1a32a82d1cb1e084093ac",
+    "src/tfwo_optimize.m": "1978c2d49a9bb37bcc4364693b3d4c72defb47baf8856e7c671cbb01d9dd2dd6",
+    "src/truss_evaluate.m": "32a51bc2e41f133da73508380490264d3c399fbd87a03bbfa34d734f349a9691",
+    "src/truss_prepare_model.m": "dca3f71e182bd37946c4e3b8d0c39f19d6832756900a3c3b99a41eb113dc8db4",
+    "src/truss_print_report.m": "468507b4651ae72b831687256315d96769b23014f6a88cb8473692a0b4739370",
+    "src/truss_project.m": "50d708e66058906474f2e334507bf9bfa155c9207222a5da0600c4f05c74cb70",
+    "tests/check_manuscript_designs.m": "432c0cc58b8c17bba3f03e22ae69ab86e505aa1700fd9c1dd208d86c533290e1",
+    "tests/test_fem_analytic.m": "ed0b824d5b46c48e3492a70fd8dd5817236e7f9a6a47b5e0c8c1a7371b0fc2f4",
+    "tests/test_models.m": "da814c0ce8e5b86e34b89665b3c8178fd5935ef0fdca2b5bacf97cc1fd587639",
+    "tests/test_reference_results.m": "ecc107aa988e845a864e1b68c33cb8563698660f0bca8ead712e36b3f9bdeabb"
+  },
+  "cautions": [
+    "200-bar Node 39 set to (600, 1080) in with author confirmation for this analysis; independent primary literature coordinate table not yet verified",
+    "TFWO optimizer reconstructed from legacy code; the 80 MATLAB runs were supplied by author and four selected best designs verified with independent NumPy FEM",
+    "Method-level comparison to original TFWO operators and fairness across external benchmark references remain publication checks",
+    "LICENSE_PENDING.md is not an open-source license; do not publish as an open-source package without approval"
+  ]
+}

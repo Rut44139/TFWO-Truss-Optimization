@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the associated manuscript when its bibliographic details become final."
+title: "TFWO for structural truss sizing optimization: reproducibility code"
+authors:
+  - family-names: Su
+    given-names: Rut
+  - family-names: Khaing
+    given-names: Saw Thiri
+  - family-names: Pyone
+    given-names: Ei Cho
+  - family-names: Sukontasukkul
+    given-names: Piti
+  - family-names: Tangaramvong
+    given-names: Sawekchai
+version: 0.1.1
