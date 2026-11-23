@@ -1,6 +1,6 @@
 # Manuscript–MATLAB–Results consistency check (23 November 2026)
 
-Scope: only 10-, 25-, 200-, and 72-bar truss sizing benchmarks. The current author-approved layout is `TFWO_Computation_Tables_Formatted.docx`. It contains 31 numbered native Microsoft Word equations and retains the MDPI styling. The code and the author-supplied 20-seed numerical result archive accompany this repository.
+Scope: only 10-, 25-, 200-, and 72-bar truss sizing benchmarks. The author-approved layout used for the latest numerical tables is `TFWO_Computation_Tables_Formatted.docx`. It contains 31 numbered native Microsoft Word equations and retains the MDPI styling. The code and the author-supplied 20-seed numerical result archive accompany this repository.
 
 ## Exact equation/implementation correspondence
 
@@ -34,5 +34,5 @@ All 4 chosen designs pass the adopted constraints, subject to the code's numeric
 
 1. **200-bar geometry:** The author confirmed Node 39 = (600, 1080) in for the 200-bar model reported in the manuscript. The original supplied input printed `x_39=60 in`; the independent verification uses 600 in. A primary published node-coordinate table has not been independently checked, so comparisons must identify the adopted model definition.
 2. **Modified TFWO operator:** The revised controller contains code-level changes in the whirlpool update. Confirm that these are explained accurately and are appropriate for the intended scientific study. Re-running the *original* TFWO without these changes will not be expected to reproduce the best results.
-3. **Public GitHub release:** Choose an approved license with all code rights holders and identify a fixed commit or release; only then insert a permanent repository/release link into the manuscript.
+3. **Public GitHub release:** MIT License is now included. Confirm rights to any inherited or third-party material before public release, then cite a fixed tagged release in the manuscript.
 4. **External comparisons:** The manuscript comparisons are descriptive. Differences in run budgets, evaluation counting, material catalogs and boundary conditions require source-by-source reconciliation before claiming method superiority.
