@@ -31,6 +31,6 @@
     "200-bar Node 39 set to (600, 1080) in with author confirmation for this analysis; independent primary literature coordinate table not yet verified",
     "TFWO optimizer reconstructed from legacy code; the 80 MATLAB runs were supplied by author and four selected best designs verified with independent NumPy FEM",
     "Method-level comparison to original TFWO operators and fairness across external benchmark references remain publication checks",
-    "LICENSE_PENDING.md is not an open-source license; do not publish as an open-source package without approval"
+    "The project uses the MIT License; verify permissions for any inherited or third-party material before a public release"
   ]
 }
