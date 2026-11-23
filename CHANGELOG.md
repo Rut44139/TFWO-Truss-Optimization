@@ -1,29 +1,29 @@
-# Changes in this pre-release revision (v0.1.0)
+# Changelog
 
-- Removed all 160-bar and non-manuscript example folders from the publication package.
-- Separated the four benchmark data models from the FE solver and optimization engine.
-- Implemented all load cases for 25-bar, 200-bar, and 72-bar trusses.
-- Rebuilt the missing/incorrect 25-bar objective from the manuscript Appendix.
-- Corrected 25-bar Node 1 and provisionally corrected 200-bar Node 39.
-- Used member-group-specific compression limits for the standard 25-bar case.
-- Removed the invalid 1.130 in^2 72-bar entry from the discrete cross-section set.
-- Replaced output-only rounding with nearest-allowed-area projection during every objective evaluation.
-- Reconstructed TFWO leader/object update rules to avoid legacy indexing errors.
-- Added explicit per-load-case displacement and stress feasibility reports.
-- Added seed-controlled repeated runs and MATLAB model/analytic FE tests.
-- Added independent Python model cross-check and recorded the unresolved weight/constraint discrepancies.
+## Research implementation and benchmark revision
 
-This is a working correction package requiring MATLAB execution, parameter
-review, and fresh statistically sound benchmark runs before journal resubmission.
+The MATLAB program was organized around the four examples used in the manuscript. The earlier code was reviewed and the finite element, constraint, and optimization steps were separated into reusable functions.
 
-## Numerical verification release candidate (2026-11-23)
-- Ingested the author-supplied 20-seed outputs for each of four manuscript examples, preserving all original run files in an archive.
-- Independently re-solved the best feasible designs with NumPy FE and compared stresses, displacements, and weight against MAT reports.
-- Generated best-run/20-run-median convergence plots and per-case feasibility statistics.
-- Revised the manuscript comparison columns and added benchmark feasibility and statistical tables.
-- Retained benchmark 200 X39 = 600 in as a **pending author confirmation**, not a validated source correction.
+- Added the prescribed load cases for the 25-bar, 200-bar, and 72-bar trusses.
+- Corrected the 25-bar model data and its load-case-dependent stress checks.
+- Adopted Node 39 = (600, 1080) in for the reported 200-bar model.
+- Removed an inadmissible discrete area from the 72-bar search.
+- Projected discrete areas before structural evaluation.
+- Corrected whirlpool indexing and recorded both penalized fitness and feasible weight.
 
-## Pre-release documentation and integrity update (2026-11-23)
-- Recorded author confirmation of 200-bar Node 39 as (600, 1080) in, without treating it as independent evidence of a universal benchmark definition.
-- Updated README to reflect the supplied 80-run MATLAB archive and completed independent NumPy FE checks; removed superseded pre-results caveats.
-- Added an automated integrity check and algorithm-lineage notes. Numeric MATLAB source and best-design reference results are unchanged from pre-release v3.
+## Numerical results and verification
+
+The author supplied 20 MATLAB runs for each benchmark. Their outputs were preserved in the reference archive.
+
+- Added full-precision areas, load-case response tables, convergence histories, and run statistics.
+- Independently checked the best feasible design of each truss with a Python finite element implementation.
+- Added scripts for model checks and integrity verification.
+- Documented the distinctions between the revised truss-oriented TFWO implementation and the original method.
+
+## Repository documentation and licensing
+
+- Reworked the README and accompanying notes for use by other researchers.
+- Added the MIT License and updated the citation metadata.
+- Kept the repository private while the manuscript and public release are being finalized.
+
+The numerical MATLAB source and archived optimization results were not modified during the documentation and licensing update.

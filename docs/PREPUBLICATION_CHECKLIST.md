@@ -1,30 +1,33 @@
-# Final publication checklist (23 November 2026)
+# Checklist before public release
 
-## Numerical source and results
-- [x] Four manuscript benchmarks only (10, 25, 200, 72 bars)
-- [x] Full 20-seed archive received for each benchmark
-- [x] MATLAB numeric source hashes match archived manifest
-- [x] Four selected best feasible designs pass independent NumPy FEM checks for all adopted load cases
-- [x] Author confirmed adopted 200-bar Node 39 = (600, 1080) in
-- [ ] Verify exact comparability of the adopted 200-bar model with every cited numerical comparator if making quantitative cross-method claims
-- [ ] Confirm TFWO reconstruction's operator-level fidelity to the 2020 method and disclose relevant differences
-- [ ] Run MATLAB tests in the intended publication environment and retain version/toolbox information and log
+This repository is private while the paper is being revised. The following checks distinguish work already completed from tasks that need to be finished before public release.
 
-## Manuscript and editor response
-- [x] Retained four benchmarks, with Tables 1–8 and Figures 1–12
-- [x] Distinguish optimal feasible weight from penalized fitness
-- [x] Equation (31) corrected to apply absolute value only to scalar trigonometric factor
-- [x] Manuscript equations retained as editable Word equations
-- [x] 20-run statistics and per-load-case feasibility reported
-- [ ] Final proof in Microsoft Word on author's machine, including all equations and oversized tables
-- [ ] Review citations and reference formatting for MDPI house style
-- [ ] Add correct *actual* GitHub repository version/commit or archival DOI to Code Availability once publicly released
+## Numerical material
 
-## Software publication
-- [ ] Agree on rights/ownership of the reconstructed/legacy program and a suitable license
-- [ ] Replace LICENSE_PENDING.md with an approved LICENSE and commit it
-- [ ] Create repository, choose public/private visibility, record exact commit SHA and tag
-- [ ] Re-run test suite at release commit; freeze sample data and identify it unambiguously
-- [ ] Update CITATION.cff with final paper DOI and accurate publication metadata once available
+- [x] Include only the four benchmarks used in the manuscript.
+- [x] Archive 20 independent runs for each benchmark.
+- [x] Verify the selected best designs with an independent finite element implementation.
+- [x] Record the adopted coordinates of Node 39 in the 200-bar model as (600, 1080) in.
+- [x] Preserve the MATLAB numerical source used for the archived results.
+- [ ] Run the full MATLAB test suite once more in the environment used for the final release and retain the log and version information.
+- [ ] Review benchmark definitions before making strict performance comparisons with results from other papers.
 
-**Not yet complete:** A verified code repository is not the same as a successful independent MATLAB re-execution in the preparation environment. The four numerical checks show feasibility under the adopted data but not global optimality, and a publication-ready open-source license is still absent.
+## Manuscript
+
+- [x] Distinguish structural weight from penalized fitness.
+- [x] Report feasibility for each prescribed load case.
+- [x] Include the statistics from 20 independent runs.
+- [ ] Check the final Word equations, tables, and references on the author's machine.
+- [ ] Describe the implementation as revised TFWO and discuss the changes that may affect the search.
+- [ ] Add the final repository release and article citation details when available.
+
+## Repository
+
+- [x] Organize the source, tests, benchmark definitions, and reference results.
+- [x] Add the MIT License.
+- [x] Keep the repository private during the final checks.
+- [ ] Confirm that all contributed and inherited material may be distributed under the selected license.
+- [ ] Create a versioned GitHub release after the review.
+- [ ] Update the citation metadata with the published article DOI once available.
+
+The independent finite element checks support the reported feasibility of the selected designs. They do not establish a global optimum or replace a full rerun of the MATLAB optimizer.

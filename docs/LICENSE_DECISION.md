@@ -1,26 +1,11 @@
-# License decision (author approval required)
+# License and release notes
 
-**Status:** PENDING. The repository remains PRIVATE. No open-source license or public release has been authorized.
+The project uses the **MIT License**, as requested by the author. The license text is available in the repository root.
 
-## Required approvals before publication
+The repository will remain private while the manuscript and accompanying material are reviewed. Adding a license does not make the repository public.
 
-- Confirm copyright ownership and distribution permissions for the revised MATLAB code, especially any parts retained from the earlier project or ICCM 2021 / thesis source.
-- Ask the relevant code contributors and any institution or funding body holding rights whether public distribution is allowed.
-- Confirm that no copied third-party TFWO source, confidential data, proprietary models, or third-party assets are distributed without appropriate permission.
-- Choose one license explicitly. The license used by another repository owned by this account does not automatically apply to this repository.
+Before changing its visibility, the authors should make sure that the permission to share the earlier MATLAB code and any contributed material is settled. They should also confirm that no third-party code, models, or figures are included without the necessary rights.
 
-## Candidate: MIT
+Once these checks are complete, a tagged release can be prepared from the reviewed source and archived results. The release version and final article details can then be added to `CITATION.cff` and the manuscript's Code Availability statement.
 
-MIT is a permissive, concise license and is already used in the author's separate BESO–Strand7 repository. It would allow reuse, modification, redistribution, and commercial use with preservation of the copyright and permission notice. If all owners approve it, add a genuine `LICENSE` file with approved copyright attribution.
-
-Other potential choices are BSD-3-Clause (also permissive) or GPL-3.0 (copyleft); the research team should choose based on its intended redistribution terms.
-
-## Release gate
-
-1. Author confirms license name and copyright holder(s).
-2. Verify all rights and approvals.
-3. Replace `LICENSE_PENDING.md` with a genuine `LICENSE`.
-4. Create a fixed release pointing to the verified source/results commit (or a descendant whose numerical source and data hashes remain unchanged).
-5. Update `CITATION.cff`, manuscript Code Availability, and Response to Editor using the actual release address.
-
-No license decision, public visibility change, or release action has been taken as part of this audit.
+The best-design data and numerical source have not been changed as part of this documentation and licensing update.

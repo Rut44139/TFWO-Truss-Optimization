@@ -1,16 +1,38 @@
-# Algorithm lineage and method-level limitations
+# About the TFWO implementation
 
-The TFWO method was proposed by Ghasemi et al. (2020), *Engineering Applications of Artificial Intelligence* 92, 103666. This repository contains a **reconstructed implementation** of a pre-existing structural optimization program, not a byte-for-byte copy of the original 2020 algorithm and not an independent novel metaheuristic proposal.
+This project grew out of the authors' work on applying turbulent flow of water-based optimization (TFWO) to the sizing of truss structures. TFWO was originally introduced by Ghasemi et al. (2020). The truss-oriented formulation was subsequently described by Khaing et al. (2021).
 
-The uploaded source included an incorrect 25-bar cost function and a constraint file pointing to the unavailable 160-bar model. It also had indexing problems in the whirlpool update. These were corrected while building a reproducible implementation for the four benchmark models retained in the manuscript.
+The current MATLAB program retains the main idea of organizing candidate designs around whirlpool centers. Candidate positions change through randomized movements influenced by other whirlpools. A centrifugal-force condition can also trigger the reinitialization of one design variable.
 
-## Operations implemented by the current MATLAB code
+Some parts of the earlier truss program required correction before the four examples in the manuscript could be evaluated consistently. The present implementation therefore differs from the original software in several ways.
 
-- `src/tfwo_optimize.m` scores alternate whirlpool leaders using `abs(fitness(o))*sqrt(abs(sum(pos(o,:))-sum(pos(j,:))))`. The inner absolute value avoids a negative square-root argument; the outer absolute value makes the fitness weighting nonnegative. **This is a scalar difference of coordinate sums, not Euclidean distance.**
-- Object movement combines cosine/sine angular terms and component-wise randomized leader differences. A single-coordinate reinitialization is triggered by a randomized threshold based on the centrifugal-force scalar.
-- Leader movement uses `abs(cos(angle)+sin(angle))` as a scalar multiplying a component-wise randomized leader-difference vector, matching manuscript Eq. (31) after correction.
-- Actual feasible weight and penalized fitness are tracked separately, and trial discrete areas are projected before analysis. These changes affect evaluated candidate designs and potentially the optimization path.
+## What changed
 
-These choices reflect the **verified revised code**. Their mathematical plausibility and code–equation consistency do **not** prove they are identical to all operators of the original published TFWO. Authors should check the reconstructed implementation against the canonical 2020 method and decide how to characterize any differences in the submitted article. Do not call these operations novel without new mathematical and comparative evidence.
+**Whirlpool interactions.** The indexing and selection of alternative whirlpool centers were corrected. The separation score is evaluated as
 
-Source: Ghasemi, M. et al. (2020), “A novel and effective optimization algorithm for global optimization and its engineering applications: Turbulent Flow of Water-based Optimization (TFWO),” *Engineering Applications of Artificial Intelligence*, 92, 103666. DOI and bibliographic details should be independently checked before publication.
+```matlab
+abs(fitness(o))*sqrt(abs(sum(pos(o,:))-sum(pos(j,:))))
+```
+
+The inner absolute value applies to the full difference between the coordinate sums. This prevents a negative argument inside the square root. The expression is a scalar score based on coordinate sums, not a Euclidean distance.
+
+**Particle and leader movement.** The truss-oriented angular movement rule is retained. The leader update uses a nonnegative trigonometric factor and a component-wise randomized difference between leader positions. The detailed expressions are given in the manuscript and in `src/tfwo_optimize.m`.
+
+**Discrete areas.** A trial design is mapped to the closest available cross-sectional area before it is evaluated. The reported design and the areas used in finite element analysis are therefore identical.
+
+**Structural constraints.** Each prescribed load case is analyzed. Tensile and compressive stresses are checked separately, and nodal displacement limits are included when required by the benchmark. The best feasible weight is recorded independently of penalized fitness.
+
+These revisions make the numerical procedure more consistent, but they can also change the optimization trajectory. The MATLAB results in this repository correspond to the revised code. They should not be interpreted as results from an unchanged copy of the 2020 TFWO implementation.
+
+## Reproducing the results
+
+The repository includes the stored outputs from 20 independent MATLAB runs for each of the four trusses. Full-precision area vectors from the selected runs have been analyzed again with an independent Python finite element program.
+
+That comparison checks the reported structural responses. It does not prove that the search has found a global optimum or that every operator is identical to the original TFWO method.
+
+For readers interested in the differences between the available formulations, [the operator comparison](ALGORITHM_FIDELITY_AUDIT.md) provides a more detailed discussion.
+
+## References
+
+- Ghasemi, M., et al. (2020). *A novel and effective optimization algorithm for global optimization and its engineering applications: Turbulent Flow of Water-based Optimization (TFWO).* Engineering Applications of Artificial Intelligence, 92, 103666.
+- Khaing, S. T., Huynh, V. T., and Tangaramvong, S. (2021). *A turbulent flow of water-based optimization for the optimal sizing design of steel trusses.* Proceedings of ICCM2021, 352–357.

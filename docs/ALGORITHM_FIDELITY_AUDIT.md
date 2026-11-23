@@ -1,50 +1,46 @@
-# TFWO algorithm-fidelity audit (private pre-release)
+# TFWO operator comparison
 
-**Audit date:** 24 November 2026  
-**Repository:** `Rut44139/TFWO-Truss-Optimization` (private)  
-**Frozen numerical source/results commit:** `fe72b8d3ec265c708a9c54d84d51f429fd8a6697`
+The MATLAB code in this repository is based on the truss-oriented TFWO formulation used in the authors' earlier work. It was revised while preparing the numerical examples for the present manuscript. This note records the differences that matter when interpreting the results.
 
-## Evidence and scope
+The comparison draws on the earlier MATLAB files supplied by the authors, the ICCM 2021 truss paper, and the revised code in `src/tfwo_optimize.m`. It also considers a later description of the original TFWO method. That later description is not a substitute for a direct comparison with the complete 2020 source code.
 
-This review compared (a) the original MATLAB files supplied by the authors in `TFWO.zip`, particularly `TFWO/Effectsofwhirlpools.m`, `TFWO/Pseudocode6.m`, `TFWO/Initialize.m`, and `TFWO/72 Bars/TFWO.m`; (b) the revised `src/tfwo_optimize.m`, `src/truss_evaluate.m`, benchmark definitions, and archived outputs; (c) the authors' [ICCM 2021 truss paper](https://sci-en-tech.com/ICCM2021/PDFs/4630-14964-1-PB.pdf), especially Eqs. (3)–(8); and (d) a later [2023 publication explicitly describing the original TFWO operators](https://www.nature.com/articles/s41598-023-41749-3), especially its Eqs. (33)–(40). The last publication is **secondary evidence**, not a line-by-line verification of the canonical 2020 source or official MATLAB package. The original TFWO article is [Ghasemi et al. (2020)](https://doi.org/10.1016/j.engappai.2020.103666). The [MathWorks File Exchange package](https://www.mathworks.com/matlabcentral/fileexchange/75868-turbulent-flow-of-water-based-optimization-tfwo) is identified but its code was not downloaded or compared.
+## Main observations
 
-## Operator-level findings
+| Part of the method | Current implementation | Interpretation |
+|---|---|---|
+| Population | A fixed number of whirlpool centers, each associated with several particles | Retains the main population structure of the earlier truss code |
+| Leader selection | Uses a fitness-weighted score involving the absolute difference between coordinate sums | Corrects indexing and ensures a nonnegative square-root argument; may change which leader is selected |
+| Particle movement | Combines cosine and sine terms with randomized differences to alternative whirlpool centers | Follows the authors' truss-oriented movement rule, including the multiplier `1+abs(cos(delta)*sin(delta))` |
+| Centrifugal condition | Tests a random value against a quantity based on the squared cosine and sine factors | Matches the intended condition in the earlier truss code |
+| Reinitialization | Redraws one design variable uniformly within its bounds | Follows the truss-oriented implementation described at ICCM 2021 |
+| Whirlpool movement | Uses `abs(cos(delta)+sin(delta))` times a component-wise randomized difference | Keeps the scalar absolute value separate from the signed vector difference |
+| Discrete areas | Maps each proposed area to an allowed section before analysis | Unlike post-processing-only rounding, this changes which designs the solver evaluates |
+| Structural feasibility | Checks all specified load cases and keeps the lightest feasible design separately | Corrects the numerical evaluation of the benchmark problems |
 
-| Operator / issue | Author-supplied legacy truss code and ICCM 2021 | Revised repository | Fidelity and scientific consequence |
-|---|---|---|---|
-| Population groups | Best initial members become whirlpool centers; remaining objects are randomized across groups | Retains three leaders and grouped objects in a flat population array | Same broad grouping concept; implementation data structures and random-number consumption differ |
-| Alternate leader scoring (manuscript Eq. 26) | Legacy expression uses `abs(fitness_t)*sqrt(abs(sum(Wh_t))-sum(X_i))`, which can yield a negative radicand. The legacy loop also contains `for t=1:AA` with `AA` a vector | `abs(fitness_t)*sqrt(abs(sum(Wh_t)-sum(X_i)))`; correctly iterates over alternate leader indices | **Material mathematical and indexing repair.** The absolute value moves from the leader-coordinate sum to the complete scalar difference. The revised trajectory need not agree with the legacy code |
-| Object angular movement (manuscript Eq. 27) | Legacy code and ICCM 2021 Eq. (3) multiply the cosine/sine displacement mixture by `1+abs(cos(delta)*sin(delta))` (sign convention inside absolute value is immaterial) | `(C*d-S*d2)*(1+abs(C*S))` | **Matches the truss-specific implementation used by these authors**. The 2023 exposition of original TFWO instead prints `1+abs(cos(delta)-sin(delta))`; do not assert operator-level identity with the canonical Ghasemi 2020 code without verifying its primary implementation |
-| Centrifugal activation (Eq. 29) | Legacy and ICCM 2021 use `(cos(delta)^2*sin(delta)^2)^2` and activation when `rand<FE` | `FE=(abs(C^2*S^2))^2`, then `rand<FE` | Equivalent for real-valued angles; extraneous absolute value is harmless |
-| Centrifugal relocation (Section 5 Step 9) | ICCM 2021 Eq. (6) and legacy code draw a selected coordinate uniformly from the bounds | Uniformly redraws a selected coordinate and immediately re-evaluates it | Consistent with the **authors' 2021 truss variant**. The 2023 exposition gives a different deterministic reflection formula for the original TFWO; versions must not be conflated |
-| Whirlpool interactions (Eqs. 30–31) | Legacy update uses absolute value of `cos(delta)+sin(delta)` times a random component-wise leader difference, though its indexing and selection logic are fragile | Uses `abs(cos(delta)+sin(delta))*rand(1,D).*(Wh_f-Wh_j)` and checks fitness | The main vector operation follows the truss variant, but revised selection/indexing and fitness handling can change trajectories |
-| Group leader replacement | Legacy `Pseudocode6.m` exchanges a better object and a whirlpool center | Exchanges their stored position and fitness | Same intended selection concept |
-| Discrete cross sections | Legacy 72-bar script rounds the *reported* best position after optimization, while objective functions may have used other areas | Projects each trial area to the allowed list **before** weight and all response evaluations | **Material constraint-handling change**. This is preferable for valid discrete comparisons but not equivalent to post-hoc rounding |
-| Constraint evaluation / archival | Incomplete legacy 25-bar case; multiple-case and feasibility logic inconsistent | Applies all defined load cases and archives best feasible structural weight separately from penalized fitness | **Material numerical-problem correction.** New results are not directly comparable with infeasible 2021 25-bar value (482.0268 lb) |
-| Reproducibility | Legacy random draws and variable references were not reliably reproducible across all four benchmarks | Explicit seeds, recorded area vectors, load-case reports, and run histories | Improves auditability; does not establish unchanged optimizer identity |
+The current separation score is
 
-## Conclusion for the manuscript
+```matlab
+abs(fitness(o))*sqrt(abs(sum(pos(o,:))-sum(pos(j,:))))
+```
 
-The current code should be described as a **revised, truss-oriented TFWO implementation**, not as the unmodified canonical 2020 implementation. Its object-movement multiplier and centrifugal random relocation are supported by the authors' ICCM 2021 truss formulation, while some other literature describes different formulas under the TFWO name. The revised code further changes candidate generation, selection/indexing reliability, constraint evaluation, and the timing of discrete area projection. These affect optimization trajectories and may affect final designs.
+It is not a Euclidean distance. Moving the absolute value to cover the full scalar difference removes the possibility of a negative radicand. It is also a substantive change from the expression in parts of the legacy code.
 
-**Do not silently change any movement equation now:** all reported numerical values were produced with the frozen implementation. Changing an operator would require rerunning all 80 optimizations and re-verifying the manuscript tables and figures.
+The truss-oriented angular movement rule is consistent with the authors' 2021 conference formulation. Some later publications describe TFWO with a different movement multiplier or relocation rule. Consequently, the current code should not be presented as a line-by-line copy of every operator in the original 2020 algorithm.
 
-### Recommended concise disclosure in Section 4–5
+## Implications for the paper
 
-> The TFWO search procedure follows the truss-oriented formulation described by Khaing et al. [48]. The present implementation corrects the indexing of whirlpool interactions and safeguards the evaluation of the separation score. It also projects discrete cross-sectional areas before structural analysis and evaluates the stress and displacement constraints under every prescribed load case. These implementation changes may influence the search trajectory. Accordingly, the reported results refer to the revised TFWO implementation rather than an unchanged reproduction of the original algorithm.
+The clearest description is **a revised implementation of the truss-oriented TFWO method**. Its numerical contribution lies in the corrected benchmark definitions, consistent handling of discrete areas and multiple load cases, and independently checked feasible results. The evidence does not support a claim that a new metaheuristic search operator was invented.
 
-The passage is **proposed wording** and has **not** been inserted into the Word manuscript. Check against the final equation and reference numbering before insertion.
+All reported benchmark results correspond to the MATLAB source retained in this repository. Changing an update equation would require new runs and a fresh comparison with the stored tables and figures.
 
-## Validation performed without modifying MATLAB numerical source
+Suggested text for Sections 4–5:
 
-- `python tests/check_release_integrity.py`: PASS for all 16 MATLAB numerical-source SHA256 records, all 80 archived `.mat` files, and expected reference artifacts.
-- `python tests/test_best_feasible_python.py`: PASS for the four best feasible designs (10-bar: 5061.284411 lb; 25-bar: 545.365839 lb; 200-bar: 28316.008693 lb; 72-bar: 392.584089 lb).
-- This check did not re-execute the MATLAB stochastic optimizer and is not a proof of global optimality or equivalence to Ghasemi et al. (2020).
+> The TFWO procedure follows the truss-oriented formulation reported by Khaing et al. [48]. The present implementation corrects the indexing of whirlpool interactions and ensures that the separation score remains real-valued. Discrete cross-sectional areas are selected from the prescribed catalogue before structural analysis. Stress and displacement constraints are evaluated for every specified load case. These revisions may affect the search trajectory, and the reported results therefore refer to the revised TFWO implementation.
 
-## Publication gates
+## Sources
 
-1. Keep the GitHub repository private until all code rights holders approve the license and permission to distribute the authors' earlier software.
-2. The author has confirmed the 200-bar Node 39 coordinates as (600, 1080) in; maintain this definition consistently.
-3. Use the fixed commit listed above for reproducibility. Create a release only after authors approve its content and licensing.
-4. Make sure the manuscript, Response to Editor, and future Code Availability statement explicitly characterize the **revised** code and do not overstate optimality or algorithm identity.
-5. If canonical 2020 operator identity is required, obtain the original authors' TFWO source and run a separate operator-level comparison. The available evidence does not establish exact identity.
+- [Ghasemi et al. (2020), original TFWO article](https://doi.org/10.1016/j.engappai.2020.103666)
+- [Khaing et al. (2021), truss sizing at ICCM](https://sci-en-tech.com/ICCM2021/PDFs/4630-14964-1-PB.pdf)
+- [Later discussion of TFWO operators (2023)](https://www.nature.com/articles/s41598-023-41749-3)
+
+The four selected designs passed the independent finite element check under the recorded problem definitions. This verifies the structural responses, not the global optimality of the search or mathematical identity with the original TFWO software.
