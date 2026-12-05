@@ -55,6 +55,16 @@ The 25-bar problem uses different allowable compression stresses for its member 
 
 The complete 20-run results and the convergence plots are available in [Reference results](results/reference_results/README.md). The selected designs were also checked with an independent Python finite element implementation. Their calculated structural weights, member stresses, and nodal displacements agree with the stored results under the same benchmark definitions.
 
+## Reproduce Table 8 and the convergence plots
+
+From the repository root, use Python 3 with NumPy 1.22 or later, Matplotlib and SciPy.
+
+```bash
+python tools/reproduce_statistics.py --output results/generated/revision
+```
+
+The script reads all 80 archived MATLAB runs. It writes the per-seed endpoints, full iteration histories, pointwise quartiles and Table 8 as CSV files. It also writes Figures 6, 8, 10 and 12 in PDF, SVG and PNG formats. The shaded region is the middle 50% of the 20 best-feasible-weight histories at each iteration. The evaluation count in Table 8 belongs to the seed with the lowest final feasible weight.
+
 ## How the optimization is evaluated
 
 Each candidate is analyzed using the same cross-sectional areas for structural weight, stiffness, stresses, displacements, and fitness. For discrete problems, trial areas are first mapped to the nearest section in the allowed catalogue.
@@ -101,6 +111,6 @@ Results from this stochastic method can vary with the random seed. We therefore 
 
 If you use the code in your research, please cite the associated article when its publication details become available. The [citation file](CITATION.cff) identifies the authors and will be updated with the final bibliographic information.
 
-The code is provided under the [MIT License](LICENSE). The repository is currently private while the manuscript and release materials are being finalized.
+The code is provided under the [MIT License](LICENSE). Researchers may reuse and extend the implementation under these terms.
 
 For the current manuscript-to-code comparison, see [Consistency notes](docs/MANUSCRIPT_CODE_CONSISTENCY.md).
