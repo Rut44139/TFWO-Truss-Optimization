@@ -1,0 +1,146 @@
+[
+  {
+    "benchmark": "10",
+    "weight_lb": 5061.284410862446,
+    "stress_unit": "psi",
+    "discrete_allowed": true,
+    "within_bounds": true,
+    "feasible": true,
+    "cases": [
+      {
+        "case": 1,
+        "maximum_displacement_in": 1.9999999276576343,
+        "maximum_absolute_stress": 24998.065805150836,
+        "maximum_tension_ratio": 0.9999226322060335,
+        "maximum_compression_ratio": 0.3387956655879596,
+        "maximum_displacement_ratio": 0.9999999638288172,
+        "max_constraint_violation": 0,
+        "maximum_tensile_stress": 24998.065805150836,
+        "maximum_compressive_stress": 8469.89163969899
+      }
+    ],
+    "rows": 10,
+    "dofs": 12,
+    "seed": 9,
+    "verification_status": "verified"
+  },
+  {
+    "benchmark": "25",
+    "weight_lb": 545.3658391369313,
+    "stress_unit": "psi",
+    "discrete_allowed": true,
+    "within_bounds": true,
+    "feasible": true,
+    "cases": [
+      {
+        "case": 1,
+        "maximum_displacement_in": 0.3499962464044553,
+        "maximum_absolute_stress": 6952.30781125477,
+        "maximum_tension_ratio": 0.17191214896000706,
+        "maximum_compression_ratio": 0.9990383404590847,
+        "maximum_displacement_ratio": 0.999989275441301,
+        "max_constraint_violation": 0,
+        "maximum_tensile_stress": 6876.485958400281,
+        "maximum_compressive_stress": 6952.30781125477
+      },
+      {
+        "case": 2,
+        "maximum_displacement_in": 0.34999542149668117,
+        "maximum_absolute_stress": 5604.622004806702,
+        "maximum_tension_ratio": 0.10366179768448869,
+        "maximum_compression_ratio": 0.7678936090365618,
+        "maximum_displacement_ratio": 0.9999869185619462,
+        "max_constraint_violation": 0,
+        "maximum_tensile_stress": 4146.471907379547,
+        "maximum_compressive_stress": 5604.622004806702
+      }
+    ],
+    "rows": 25,
+    "dofs": 30,
+    "seed": 10,
+    "verification_status": "verified"
+  },
+  {
+    "benchmark": "200",
+    "weight_lb": 28316.00869279197,
+    "stress_unit": "ksi",
+    "discrete_allowed": true,
+    "within_bounds": true,
+    "feasible": true,
+    "cases": [
+      {
+        "case": 1,
+        "maximum_displacement_in": 0.3810832890155424,
+        "maximum_absolute_stress": 10.0,
+        "maximum_tension_ratio": 0.25179565454689834,
+        "maximum_compression_ratio": 1.0,
+        "maximum_displacement_ratio": 0,
+        "max_constraint_violation": 0,
+        "maximum_tensile_stress": 2.5179565454689836,
+        "maximum_compressive_stress": 10.0
+      },
+      {
+        "case": 2,
+        "maximum_displacement_in": 0.5852744932861847,
+        "maximum_absolute_stress": 9.632437970865752,
+        "maximum_tension_ratio": 0.8646562589848286,
+        "maximum_compression_ratio": 0.9632437970865751,
+        "maximum_displacement_ratio": 0,
+        "max_constraint_violation": 0,
+        "maximum_tensile_stress": 8.646562589848285,
+        "maximum_compressive_stress": 9.632437970865752
+      },
+      {
+        "case": 3,
+        "maximum_displacement_in": 0.6306827637667162,
+        "maximum_absolute_stress": 10.000000000000004,
+        "maximum_tension_ratio": 0.9246339455425148,
+        "maximum_compression_ratio": 1.0000000000000004,
+        "maximum_displacement_ratio": 0,
+        "max_constraint_violation": 4.440892098500626e-16,
+        "maximum_tensile_stress": 9.246339455425147,
+        "maximum_compressive_stress": 10.000000000000004
+      }
+    ],
+    "rows": 200,
+    "dofs": 154,
+    "seed": 12,
+    "verification_status": "verified"
+  },
+  {
+    "benchmark": "72",
+    "weight_lb": 392.5840889816492,
+    "stress_unit": "psi",
+    "discrete_allowed": true,
+    "within_bounds": true,
+    "feasible": true,
+    "cases": [
+      {
+        "case": 1,
+        "maximum_displacement_in": 0.24981642472090448,
+        "maximum_absolute_stress": 13870.322253743318,
+        "maximum_tension_ratio": 0.14551216227223074,
+        "maximum_compression_ratio": 0.5548128901497327,
+        "maximum_displacement_ratio": 0.9992656988836179,
+        "max_constraint_violation": 0,
+        "maximum_tensile_stress": 3637.8040568057686,
+        "maximum_compressive_stress": 13870.322253743318
+      },
+      {
+        "case": 2,
+        "maximum_displacement_in": 0.21928200759247585,
+        "maximum_absolute_stress": 21221.87441338248,
+        "maximum_tension_ratio": 0.17181118250992422,
+        "maximum_compression_ratio": 0.8488749765352992,
+        "maximum_displacement_ratio": 0.8771280303699034,
+        "max_constraint_violation": 0,
+        "maximum_tensile_stress": 4295.279562748105,
+        "maximum_compressive_stress": 21221.87441338248
+      }
+    ],
+    "rows": 72,
+    "dofs": 60,
+    "seed": 2,
+    "verification_status": "verified"
+  }
+]

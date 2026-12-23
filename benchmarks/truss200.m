@@ -294,11 +294,11 @@ model.fixedNodes = [76 77];
 model.areaMin = 0.1;
 model.areaMax = 33.7;
 model.allowedAreas = [0.1 0.347 0.44 0.539 0.954 1.081 1.174 1.333 1.488 1.764 2.142 2.697 2.8 3.131 3.565 3.813 4.805 5.952 6.572 7.192 8.525 9.3 10.85 13.33 14.29 17.17 19.18 23.68 28.08 33.7];
-model.manuscriptAreas = [0.1 0.954 0.1 0.1 2.697 0.1 0.1 2.8 0.539 3.813 0.539 0.1 4.805 0.1 6.572 0.539 2.142 7.192 0.1 8.525 1.488 0.347 10.85 0.954 13.33 1.488 4.805 9.3 14.29]';
+% Accepted design from seed 12. This vector is used for verification only.
+model.manuscriptAreas = [0.1 0.954 0.347 0.1 2.142 0.347 0.1 3.565 0.1 4.805 0.347 0.1 5.952 0.347 7.192 0.539 0.44 8.525 1.488 8.525 1.333 0.1 10.85 0.1 13.33 1.081 5.952 13.33 14.29]';
 model.units = 'ksi';
 model.loads = zeros(numel(model.nodes),1); % overwritten with Ndof-by-Ncases matrix
-% The original MATLAB code and Appendix each contain X39=60;
-% corrected to X39=600 to match the 120-in regular grid.
+% Node 39 is (600, 1080) in, as in Table A4 of the accepted article.
 % LC1, LC2, LC3 must be assessed independently. Units here: kip, ksi.
 model.loads = zeros(2*size(model.nodes,1),3);
 px = [1 6 15 20 29 34 43 48 57 62 71];

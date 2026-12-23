@@ -66,5 +66,4 @@ from nearest and farthest alternate whirlpool leaders, using cosine/sine
 angular perturbations. A low-probability single-coordinate reinitialization
 is preserved. Leaders also update via pairwise whirlpool interactions and
 can be replaced by better particles. Legacy indexing and dimension errors
-have been corrected. This reconstruction must be regression-tested in
-MATLAB and compared with the equations in Section 4 of the manuscript.
+have been corrected. Section 4 of the accepted article describes the update equations. See the [verification record](VERIFICATION.md) for the checks on the archived results.

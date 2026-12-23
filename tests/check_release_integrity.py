@@ -1,26 +1,35 @@
-"""Check SHA256 integrity of numeric source and archived author-run outputs.
-Run in repository root: python tests/check_release_integrity.py
-Standard-library only; unlike the FE tests, does not require NumPy.
-"""
+"""Check current file digests, archive integrity and run membership. Standard library only."""
+import hashlib
+import json
 from pathlib import Path
-import hashlib, json, zipfile
-ROOT=Path(__file__).resolve().parents[1]
-REF=ROOT/'results'/'reference_results'
-manifest=json.loads((REF/'reference_manifest.json').read_text())
-for name,expected in manifest['numeric_source_file_hashes'].items():
-    actual=hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
-    assert actual==expected, f'Source hash mismatch: {name}'
-print(f"PASS {len(manifest['numeric_source_file_hashes'])} numerical-source SHA256 checks")
-with zipfile.ZipFile(REF/'full_20_seed_MATLAB_run_data.zip') as z:
-    names=z.namelist()
-    mats=[n for n in names if n.endswith('.mat')]
-    for tag in ('10','25','200','72'):
-        selected=[n for n in mats if Path(n).name.startswith(f'truss{tag}_seed')]
-        assert len(selected)==20,(tag,len(selected))
-print(f'PASS author MATLAB run archive: {len(mats)} .mat files (20 per benchmark)')
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+REF = ROOT / 'results' / 'reference_results'
+manifest = json.loads((REF / 'reference_manifest.json').read_text())
+
+
+def check_digest(file, expected):
+    actual = hashlib.sha256(file.read_bytes()).hexdigest()
+    if actual != expected:
+        raise ValueError(f"SHA-256 mismatch for {file.relative_to(ROOT)}")
+
+
+for key in ('numeric_source_file_hashes', 'verification_file_hashes'):
+    files = manifest[key]
+    for name, digest in files.items():
+        check_digest(ROOT / name, digest)
+    print(f"PASS {len(files)} files in {key}")
+
+archive = REF / 'full_20_seed_MATLAB_run_data.zip'
+check_digest(archive, manifest['public_zip_sha256'])
+expected = set()
 for tag in ('10','25','200','72'):
-    assert (REF/f'best_areas_truss{tag}.csv').is_file()
-    assert (REF/f'best_history_truss{tag}.csv').is_file()
-print('PASS selected best-design areas and histories exist')
-print('Archive source SHA256 recorded in manifest:',manifest['source_archive_sha256'])
-print('If original generated.rar is available, independently compare its SHA256 to this value.')
+    expected.add(f'truss{tag}_repeated_summary.csv')
+    for seed in range(1, 21):
+        for suffix in ('.mat', '_areas.csv', '_history.csv'):
+            expected.add(f'truss{tag}_seed{seed}{suffix}')
+with ZipFile(archive) as z:
+    if len(z.namelist()) != len(expected) or set(z.namelist()) != expected or z.testzip():
+        raise ValueError("The archived run data are incomplete or corrupt")
+print("PASS public ZIP digest and all 244 members including 80 MAT files")

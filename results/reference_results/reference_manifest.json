@@ -1,5 +1,8 @@
 {
-  "package": "TFWO benchmark results accompanying numerical manuscript revision",
+  "package": "TFWO benchmark results for the accepted article in Computation",
+  "verification_status": "verified",
+  "verified_on": "2026-12-23",
+  "verification_scope": "Independent finite element checks of all final feasible designs and reproduction of the reported statistics from the archived MATLAB runs.",
   "benchmarks": [
     "10",
     "25",
@@ -7,9 +10,25 @@
     "72"
   ],
   "runs_per_benchmark": 20,
+  "verified_final_designs": 80,
+  "verified_load_cases": 160,
+  "iteration_records": 10200,
+  "selected_seeds": {
+    "10": 9,
+    "25": 10,
+    "200": 12,
+    "72": 2
+  },
+  "model_conventions": [
+    "Node 39 of the 200-bar model is (600, 1080) in according to Table A4. This model has no displacement limit.",
+    "The 72-bar design uses 1.457 in^2 for group 5.",
+    "The normalized feasibility tolerance is 1e-8."
+  ],
   "data_source": "Author-supplied generated.rar, extracted without modifying run outputs",
   "source_archive_sha256": "6c2e12bc216f73c1948187e7ee3c8c86d2d9c6685bb7f31ff8f7ac6fef8ba58a",
-  "numeric_source_file_hashes": {
+  "public_zip_sha256": "c8b9dec1acf0133d361db86aa974d4c07bb0b35ffc06b16338d7aeefcefdf336",
+  "archived_source_commit": "65ac4c34815f85410d8b1fff62dae9da9e4e6aa7",
+  "archived_numeric_source_file_hashes": {
     "benchmarks/truss10.m": "8ecdedf59c3497450b72d0e3d4a4f7556168d6b3982cf9556bacc1a2ad919a5e",
     "benchmarks/truss200.m": "56b99ab0ba70e16501a09064c28e27b19e516e0819d262a6e45dc68f264b63b6",
     "benchmarks/truss25.m": "09e8da368236c70633fa91a5120404e8de9f4a04f2e8c1c8ad3dc91f87df3218",
@@ -27,10 +46,53 @@
     "tests/test_models.m": "da814c0ce8e5b86e34b89665b3c8178fd5935ef0fdca2b5bacf97cc1fd587639",
     "tests/test_reference_results.m": "ecc107aa988e845a864e1b68c33cb8563698660f0bca8ead712e36b3f9bdeabb"
   },
-  "cautions": [
-    "200-bar Node 39 set to (600, 1080) in with author confirmation for this analysis; independent primary literature coordinate table not yet verified",
-    "TFWO optimizer reconstructed from legacy code; the 80 MATLAB runs were supplied by author and four selected best designs verified with independent NumPy FEM",
-    "Method-level comparison to original TFWO operators and fairness across external benchmark references remain publication checks",
-    "The project uses the MIT License; verify permissions for any inherited or third-party material before a public release"
-  ]
+  "numeric_source_file_hashes": {
+    "benchmarks/truss10.m": "f407454dfabe53e430455c4a187bdc94859826bcccbc12d1254e08291bd69272",
+    "benchmarks/truss200.m": "fd9565e0bc4fec96d85e487cf1b5cde528670eea38974615c2e4f034f84def6d",
+    "benchmarks/truss25.m": "740b7cf122ef242facf2be62ed56b78fb266b09d1b383c3708fbb18da83878c3",
+    "benchmarks/truss72.m": "e3ee7cf0de845301d9540996061c74a41af6ccf9df5c2c1f17db218b9a2d6bc4",
+    "run_benchmark.m": "eb3a28671cd6ee535103cf5a41ed8bdce60f3c10e5ae02c38a8be108ebd9f5b6",
+    "run_repeated_study.m": "159ebc8c03a7dfc78dba9f6cf2ec324d605b7ee3e1b10c44931982b72788288c",
+    "run_tests.m": "d21b3b1a46ad448272ade9cc7630cd00a7c117210bf1a32a82d1cb1e084093ac",
+    "src/tfwo_optimize.m": "1978c2d49a9bb37bcc4364693b3d4c72defb47baf8856e7c671cbb01d9dd2dd6",
+    "src/truss_evaluate.m": "009c1e5327ebcca9e285c5c158fb54dea77cc6ded547530311d1a9d406888810",
+    "src/truss_prepare_model.m": "dca3f71e182bd37946c4e3b8d0c39f19d6832756900a3c3b99a41eb113dc8db4",
+    "src/truss_print_report.m": "ac78de3dc179f0d2117f76244e895aa52b8ce16276f3bb4ce2e405a9cd9f738f",
+    "src/truss_project.m": "50d708e66058906474f2e334507bf9bfa155c9207222a5da0600c4f05c74cb70",
+    "tests/check_manuscript_designs.m": "aa670b60bcf51f7542aa4a29289bde8902cd2df0fe228226a4b435639e6c073a",
+    "tests/test_fem_analytic.m": "ed0b824d5b46c48e3492a70fd8dd5817236e7f9a6a47b5e0c8c1a7371b0fc2f4",
+    "tests/test_models.m": "866afc33c3e321a91004b6efd70ca18c4fb0a586724c3f650a5b1fb297ac1069",
+    "tests/test_reference_results.m": "3e4d8cb8dccfde5fdf3b84f3ee1ac3817f0623d1ca07c236db1bca40eb76d3bb"
+  },
+  "verification_file_hashes": {
+    "docs/truss10_input_manifest.json": "9514cb9fe0e6d4ec8c7b874fc00d2fe5eb389a64fbc1f151f136fdb1b1071d42",
+    "docs/truss200_input_manifest.json": "958c21c41eb7a6aaf3b46be2f1c24e5672b8f4448b3327e4a838c54c898d7132",
+    "docs/truss25_input_manifest.json": "61c12310793f03153a8838fc12c19e9e4169ff26852eabb74f34561244d507cd",
+    "docs/truss72_input_manifest.json": "427c71526c1d1ff77b06a65964b58849d4d52e5630fad73b5cf0a59ec81b5388",
+    "results/independent_check_verified_manuscript.csv": "9a50d7c4a0bd74fd7c3bce904fa856980fc7ced7ccad44f20e09f4e4425ccb29",
+    "results/independent_check_verified_manuscript.json": "5cb5d9a111e2c5a791d55374d54a10b60546a88e81b5beefa7ccf4e0d5e37177",
+    "results/manuscript_reported_areas.csv": "511ac04e254cf197da0d0d197bc26934033580ae1dc8a0b4a133c5559405350c",
+    "results/reference_results/all_runs_statistics.csv": "d7b9eaf1fc219477484786ccdb590bde6d49b34491073e49e021b1f8158556ad",
+    "results/reference_results/best_areas_truss10.csv": "a0a711b3f92e265f8dd2ab38d79f8661761337f0259b0ba303c93e32065a6af6",
+    "results/reference_results/best_areas_truss200.csv": "8657f4925c538eb7a8de9a8f0b0b0c28dc574ab1ebda91182fabef5b6deb4a52",
+    "results/reference_results/best_areas_truss25.csv": "b9d90f42c714ef53b50fb216fb8996ab31238210c94004a81d31cc4532e85c47",
+    "results/reference_results/best_areas_truss72.csv": "fdaf822991f5dcb0c8dbd76ff1b7de2de77c7bbcd5dfe6fc5b4191276131e652",
+    "results/reference_results/best_design_feasibility_by_load_case.csv": "98d790422f471759ea3ef80747fbbff3ea8e4ed8567b00c95c6660d6614b39ef",
+    "results/reference_results/best_history_truss10.csv": "db74dfcda58512fda84488a6f1e6f80908de95f22af43510dddaa7c3e3639137",
+    "results/reference_results/best_history_truss200.csv": "db84a0234b21968035a44b64dd16526675b20556eac085aa55dc096c19d06cf4",
+    "results/reference_results/best_history_truss25.csv": "044417af0ebbf66b87ec2631be9c0d73c15b5056feca710bf3b521de002f83a7",
+    "results/reference_results/best_history_truss72.csv": "fb2d4fa2581d04e23b203a09ef532b9b9d93e4ff2440488c9680e13a8d6fa735",
+    "results/reference_results/figure_truss10_convergence.png": "48f5ca7c70e4d737f019c32d2cab23b8fdfcd6c5039f3dd084f349269629edac",
+    "results/reference_results/figure_truss200_convergence.png": "e6bd829cb56f9111a0ccfecfabddaf1c2e7bafb2712cbfa8965bcd7cd4727a21",
+    "results/reference_results/figure_truss25_convergence.png": "4167ab8d74412cf011692982c9235aabdafbc7b96d9f8e779d8d1652f2c06651",
+    "results/reference_results/figure_truss72_convergence.png": "88c6c95be9c4aac2db71d54c49e352e5cc8b062ffb6b303a51f96674dc22ac2f",
+    "results/reference_results/independent_feasibility_verification.csv": "87f00519ebdd42339d2f393ab496adba20198ce61eb71dd28522f25443d7b83d",
+    "results/reference_results/run_level_results.csv": "156b16f2378c5df2acac08ffc79f3eb8be2fdfa29da3838351f13265d1eedbd9",
+    "results/reference_results/supplementary_weight_distribution.png": "b570ff9983ee99088b8e3d421987b47df2822f62b2f9a2ec4598b88236177ec5",
+    "tests/check_release_integrity.py": "49c7065403a101f967b5008f1157549a10a25a9f8dbb83b491470f88b8b14ba2",
+    "tests/independent_python_check.py": "9f40e0fc07a63d827565409faba1fbad771f268bf54b6edf2990c39dea30059a",
+    "tests/test_best_feasible_python.py": "8ef5003a14686c16fd0a58413107022879fd25cce76b7482e4a1065b70d34626",
+    "tests/verify_archive.py": "80cbbbc01c78d6be4a6504f5df386b683ac60732558e8c1da8e8ed63788eb010",
+    "tools/reproduce_statistics.py": "a154fa8b30c49b62bea8d8970e289a8d3c085dc8ceefda9eaa616f77684074bd"
+  }
 }

@@ -1,6 +1,6 @@
-# Manuscript–MATLAB–Results consistency check (23 November 2026)
+# Consistency of the accepted article and the implementation
 
-Scope: only 10-, 25-, 200-, and 72-bar truss sizing benchmarks. The author-approved layout used for the latest numerical tables is `TFWO_Computation_Tables_Formatted.docx`. It contains 31 numbered native Microsoft Word equations and retains the MDPI styling. The code and the author-supplied 20-seed numerical result archive accompany this repository.
+The checks cover the four truss models in *Turbulent Flow of Water-Based Algorithm in Structural Truss Optimization*. The [verification record](VERIFICATION.md) lists the files and commands.
 
 ## Exact equation/implementation correspondence
 
@@ -15,9 +15,9 @@ Scope: only 10-, 25-, 200-, and 72-bar truss sizing benchmarks. The author-appro
 | Eq. (27), angular vector perturbation | `src/tfwo_optimize.m`, `movement=(C*d-S*d2)*(1+abs(C*S))` | Matches reconstructed optimizer |
 | Eq. (29), random reinitialization threshold | `src/tfwo_optimize.m`, `FE=(abs(C^2*S^2))^2; if rand<FE` | Matches |
 | Eqs. (30)–(31), leader exchange | `src/tfwo_optimize.m`, `factor=abs(cos(phase(w))+sin(phase(w)))` with a component-wise leader difference | Matches reconstructed optimizer; Eq. (31) corrected to keep the vector difference **outside** the absolute value |
-| Section 5, discrete projection | `src/truss_project.m` used in every `truss_evaluate` | Matches |
+| Section 5, discrete projection | `src/truss_project.m` applied to each optimization candidate before FE evaluation | Matches |
 
-**Important:** These correspondences verify the revised *description of the implementation*, not mathematical identity with the original TFWO algorithm proposed by Ghasemi et al. The MATLAB controller was reconstructed to address errors in the uploaded legacy code. Any scientific assertion about the method's algorithmic novelty or fidelity to the 2020 implementation requires an additional method-level audit.
+**Important:** These correspondences verify the revised *description of the implementation*, not mathematical identity with the original TFWO algorithm proposed by Ghasemi et al. The [operator comparison](ALGORITHM_FIDELITY_AUDIT.md) describes the changes to the earlier implementation.
 
 ## Numerical results independently reproduced
 
@@ -30,9 +30,8 @@ Execute `python tests/test_best_feasible_python.py` from the repository root. Th
 
 All 4 chosen designs pass the adopted constraints, subject to the code's numerical tolerance. This verification does not establish a global minimum or equal comparability to every external literature method.
 
-## Remaining author-side publication gates
+## Scope of the verification
 
-1. **200-bar geometry:** The author confirmed Node 39 = (600, 1080) in for the 200-bar model reported in the manuscript. The original supplied input printed `x_39=60 in`; the independent verification uses 600 in. A primary published node-coordinate table has not been independently checked, so comparisons must identify the adopted model definition.
-2. **Modified TFWO operator:** The revised controller contains code-level changes in the whirlpool update. Confirm that these are explained accurately and are appropriate for the intended scientific study. Re-running the *original* TFWO without these changes will not be expected to reproduce the best results.
-3. **Public GitHub release:** MIT License is now included. Confirm rights to any inherited or third-party material before public release, then cite a fixed tagged release in the manuscript.
-4. **External comparisons:** The manuscript comparisons are descriptive. Differences in run budgets, evaluation counting, material catalogs and boundary conditions require source-by-source reconciliation before claiming method superiority.
+Table A4 places node 39 at (600, 1080) in. Both implementations use these coordinates. The verification checks the adopted benchmark. External benchmark variants can differ in their coordinates, loading and constraints.
+
+Section 4 describes the truss implementation and its changes to the whirlpool update. Comparisons with other methods are descriptive because execution budgets and evaluation conventions can differ.

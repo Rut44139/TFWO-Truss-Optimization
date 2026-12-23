@@ -6,6 +6,8 @@ The program combines turbulent flow of water-based optimization (TFWO) with a li
 
 The implementation builds on the truss-oriented TFWO formulation reported by Khaing et al. (2021). It includes corrections to the earlier MATLAB program and improvements to constraint checking and discrete section selection. These changes are described in [Algorithm notes](docs/ALGORITHM_LINEAGE.md).
 
+**Accepted for publication in *Computation*.** The numerical results were independently verified on 23 December 2026. The [verification record](docs/VERIFICATION.md) identifies the source data, tests and tolerances. The [verified designs](results/manuscript_reported_areas.csv) contain the full-precision values used for the accepted article.
+
 ## Getting started
 
 Open MATLAB in the repository root and run the model checks:
@@ -97,7 +99,13 @@ python tests/check_release_integrity.py
 python tests/test_best_feasible_python.py
 ```
 
-The first script checks file integrity and the presence of the archived run data. The second independently evaluates the selected best designs. These checks do not establish global optimality and do not replace running the TFWO optimizer in MATLAB.
+The first script checks file integrity. The second evaluates the four selected designs. To check all 80 final designs against the original MATLAB outputs, install SciPy and run
+
+```bash
+python tests/verify_archive.py
+```
+
+The independent analysis checks every displacement and member stress across 160 load cases. The [case report](results/independent_check_verified_manuscript.csv) covers the eight cases in Table 7. The 200-bar model has no displacement constraint. The checks establish feasibility under the stated models. They do not establish global optimality.
 
 ## Notes on the method
 

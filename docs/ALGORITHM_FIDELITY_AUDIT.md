@@ -33,9 +33,7 @@ The clearest description is **a revised implementation of the truss-oriented TFW
 
 All reported benchmark results correspond to the MATLAB source retained in this repository. Changing an update equation would require new runs and a fresh comparison with the stored tables and figures.
 
-Suggested text for Sections 4–5:
-
-> The TFWO procedure follows the truss-oriented formulation reported by Khaing et al. [48]. The present implementation corrects the indexing of whirlpool interactions and ensures that the separation score remains real-valued. Discrete cross-sectional areas are selected from the prescribed catalogue before structural analysis. Stress and displacement constraints are evaluated for every specified load case. These revisions may affect the search trajectory, and the reported results therefore refer to the revised TFWO implementation.
+Sections 4 and 5 of the accepted article describe the implementation and refer to the earlier conference paper by Khaing et al. [22].
 
 ## Sources
 

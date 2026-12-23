@@ -13,7 +13,7 @@ for k=1:numel(ids)
     r=truss_evaluate(model,A,false);
     assert(abs(r.weight-weights(k))<1e-3, 'Reference weight mismatch');
     assert(r.areasAllowed, 'The reported area vector is outside the available design set');
-    assert(r.maxViolation<1e-7, 'Reference design violates constraints');
+    assert(r.feasible && r.maxViolation<=1e-8, 'Reference design violates constraints');
     fprintf('Reference FE verification passed for %s-bar truss, W=%.6f lb.\n',tag,r.weight);
 end
 end

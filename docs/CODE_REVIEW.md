@@ -1,78 +1,30 @@
-# Editor-comment code review and open items
+# Verification of the accepted truss designs
 
-Scope: **only** the manuscript's 10-, 25-, 200- and 72-bar examples.
-The missing 160-bar case was excluded, not repaired or uploaded to this repository.
+The [full-precision areas](../results/manuscript_reported_areas.csv) correspond to the selected runs in the accepted article. Each row belongs to one of four complete designs. Feasibility was checked for the complete structure under every load case.
 
-## Source audit (original `TFWO.zip`)
+| Model | Selected seed | Groups | Weight (lb) | Load cases passed |
+|---|---:|---:|---:|---:|
+| 10-bar | 9 | 10 | 5061.284411 | 1 of 1 |
+| 25-bar | 10 | 8 | 545.365839 | 2 of 2 |
+| 200-bar | 12 | 29 | 28316.008693 | 3 of 3 |
+| 72-bar | 2 | 16 | 392.584089 | 2 of 2 |
 
-| Benchmark | Original issue | Correction in this package | Remaining author check |
-|---|---|---|---|
-| 10-bar | Source load is 100,000 lb per loaded node, unlike manuscript's `F=10 kips`; source optimizer 50 iterations, manuscript 150 | 100 kips in negative Y at nodes 2 and 4; 150 iterations default | Verify arrow directions and rerun to establish 20-run statistics |
-| 25-bar | `Cost.m` duplicates 10-bar code; constraint routine refers to missing `data160bars`, `A`, `E`, and `k` | Rebuilt the exact 25-bar Appendix geometry (node 1 corrected), grouped 8 variables, standard 2 load cases | Confirm the benchmark stress limits and the published methodology; no original executable 25-bar implementation is present |
-| 200-bar | Source checks one simultaneous case despite three cases in the manuscript; `X39=60` is inconsistent with the 120-in grid; default 100 vs manuscript 180 iterations | All three load cases; `X39=600` candidate correction; 180 iteration default | **Important:** author must confirm X39=600 instead of 60; verify load-node list (manuscript and source differ) |
-| 72-bar | Second load case commented out; `1.13 in^2` illegally inserted in allowed cross-sections; source rounds design *after* fitness evaluation; optimizer 51 objects vs 33 in manuscript | Two load cases and 64 allowed areas copied from Table 5; rounded *before* FE; default 33 objects | Re-optimize and compare discrete candidates, not merely change group 5 |
+The [CSV](../results/independent_check_verified_manuscript.csv) and [JSON](../results/independent_check_verified_manuscript.json) files report each load case. Stress units are psi for the 10-, 25- and 72-bar trusses and ksi for the 200-bar truss. The maximum permitted normalized violation is 1e-8. The displacement ratio of zero for the 200-bar model indicates that no displacement limit applies. The displacement itself is reported in inches.
 
-## Numerical cross-check of manuscript-reported areas
+## Differences from the early draft
 
-Evaluated using a **separate NumPy 2D/3D linear-truss implementation**,
-not by running TFWO in MATLAB. The test uses the benchmark definitions in this
-repo, so the result depends on the stated interpretations, including X39=600
-for 200-bar and both load cases for 25- and 72-bar.
+An earlier set of example vectors failed the checks under the adopted models. These inputs and their diagnostic reports remain in the parent commit recorded in the [verification record](VERIFICATION.md). The accepted designs come directly from the best feasible runs of the MATLAB archive.
 
-| Example | Independent structural weight (lb) | Manuscript weight (lb) | Constraint status |
-|---|---:|---:|---|
-| 10-bar | 5,060.8865 | 5,060.89 | Displacement exceeds 2.0 in by about 0.000004 in, consistent with rounding of tabulated areas; high precision requires original design variables |
-| 25-bar | 524.3609 | 524.35 | **Infeasible** under the missing benchmark load case: max displacement = 0.433237 in (>0.35); max groupwise compressive stress utilization approximately 1.416 |
-| 200-bar | 25,993.8192 | 27,129.849 | **Inconsistent weight and infeasible**: combined load-case max stress approximately 17.1414 ksi (>10 ksi). X39=60 instead yields about 26,244.76 lb, still differing from the manuscript |
-| 72-bar | 373.5428 | 377.886 | **Infeasible and illegal discrete area**: 1.130 in^2 absent from Table 5. LC2 max absolute stress approximately 31.5677 ksi (>25 ksi); max displacement ~0.281692 in (>0.25) |
+| Model | Adopted formulation |
+|---|---|
+| 10-bar | Downward loads of 100 kips at nodes 2 and 4. The displacement check uses all digits before rounding to the precision of Table 7. |
+| 25-bar | Two load cases from Table 2. Compression limits depend on the member group. The allowable tensile stress is 40 ksi. |
+| 200-bar | Three load cases. Node 39 is at (600, 1080) in as recorded in Table A4. |
+| 72-bar | Two load cases and 64 available areas. Group 5 uses 1.457 in². The MATLAB rejection test supplies an off-catalogue value separately. |
 
-The full per-load-case results are in `results/independent_check_unverified_manuscript.csv` and `.json`.
-The values above are **not new optimal solutions**. Do not substitute these
-independent weight calculations directly into the manuscript's optimization
-tables. Re-optimize, verify and document all constraints first.
+## Implementation
 
-## Algorithm and numerical changes
-
-1. The legacy `Effectsofwhirlpools.m` contains a `for t=1:AA` loop where
-   `AA` is an array of other whirlpool indices. This is not a valid scalar
-   iteration bound. The revised controller iterates over the correct indices.
-2. The original objective uses a quadratic static penalty:
-   `W*(1+sum(max(0,g)))^2`, while manuscript Eq. (3) and the declared
-   penalty exponent epsilon=1 are not clearly consistent. The revised code
-   preserves the **coded quadratic** penalty; the paper must be corrected to
-   match it or the fitness must be changed and rerun.
-3. The original discrete cases round the best area vector only *after*
-   obtaining fitness. This can produce an output area vector with a weight
-   and constraints different from the evaluated vector. The revised code
-   explicitly projects **at each evaluation**.
-4. A separate archive keeps only **verified feasible** designs. `bestFitness`
-   may represent an infeasible design. Mean and best feasible weights must
-   not be computed from penalized fitness.
-5. `run_repeated_study` uses independent RNG seeds, stores every evaluation
-   count, and excludes runs without a feasible design from feasible-weight
-   summaries (while clearly reporting the denominator).
-6. The 25-bar benchmark's unequal compression stress limits were taken
-   from the cited standard benchmark studies, not the manuscript's statement
-   that the symmetric ±40 ksi limit applies to all members.
-
-## Scientific validity / manuscript to-do
-
-- Update Table 2 for both 25-bar load cases and add compression allowable
-  stress limits by member group; correct Node 1 of its Appendix.
-- Update 72-bar Section 6.4: both load cases and discrete section handling.
-- Correct Node 39 and 200-bar load node list only **after source verification**.
-- Rerun every benchmark with correct problem specification; store *all*
-  optimal group areas and per-load-case max stresses/displacements.
-- Reconcile manuscript objective Eq. (3), fitness evaluation and step 7.
-- Reconcile the 33/51 object count for 72-bar, and actual optimization
-  iterations / structural evaluations for all examples.
-- Recompute best, mean and standard deviation using identical seeds and
-  conditions. A fair method comparison requires matching load cases,
-  constraints and a consistent method of counting function evaluations.
-- Remove references to 160-bar throughout the paper, update captions and
-  figures, and write a response letter with the corrected statistics.
-- Claim only the novelty that is substantiated by real methodological
-  differences and reproducible numerical comparisons.
+The controller corrects the indexing of alternate whirlpools. The objective uses the quadratic penalty specified in Equation (3). Each discrete candidate is projected before evaluation. The archive keeps the lightest feasible design separately from the lowest penalized fitness. See the [method notes](ALGORITHM_LINEAGE.md) for the implementation history.
 
 ## Reference definitions consulted
 
@@ -82,8 +34,3 @@ tables. Re-optimize, verify and document all constraints first.
   https://doi.org/10.1155/2019/2482543
 - Two-case 72-bar loads:
   https://www.techscience.com/CMES/v134n1/49440/html
-
-**Outstanding gate:** MATLAB/Octave was not installed in the execution
-environment used to prepare this package. All MATLAB `.m` files are unexecuted
-revision candidates. The separate Python analysis does not validate the
-search algorithm or establish its convergence.

@@ -58,7 +58,6 @@ r.g=g;
 r.maxViolation=max([0;g]);
 r.violation=sum(max(g,0));
 r.feasible=(r.maxViolation<=1e-8) && r.areasAllowed;
-% The original code uses (1+sum(g+))^2, which differs from Eq. (3)
-% if the manuscript's epsilon is interpreted literally as exponent 1.
+% Equation (3) of the accepted article uses the quadratic penalty (epsilon = 2).
 r.fitness=r.weight*(1+r.violation)^2;
 end

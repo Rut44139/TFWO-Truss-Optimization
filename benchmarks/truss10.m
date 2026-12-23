@@ -33,7 +33,8 @@ model.fixedNodes = [5 6];
 model.areaMin = 0.1;
 model.areaMax = 35;
 model.allowedAreas = [];
-model.manuscriptAreas = [30.3815 0.1 23.1858 15.2419 0.1 0.5537 7.46 21.0973 21.5595 0.1]';
+% Accepted design from seed 9. This vector is used for verification only.
+model.manuscriptAreas = [30.920448819414716 0.1 23.302976771885334 15.184758056302073 0.10000499577720899 0.5538263655153007 7.4636042311053306 21.00420091625679 21.233172572352743 0.10000036452218443]';
 model.units = 'psi';
 model.loads = zeros(numel(model.nodes),1); % overwritten with Ndof-by-Ncases matrix
 % LC1: 100 kips (100,000 lb) at nodes 2 and 4 in negative Y.

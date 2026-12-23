@@ -1,6 +1,6 @@
 # Reference results
 
-This folder contains the numerical data used for the four truss benchmarks in the manuscript. There are 20 independent MATLAB runs for each problem. The best feasible design from each set is used for the main comparison tables.
+This folder contains the numerical data used for the four truss benchmarks in the accepted article. There are 20 independent MATLAB runs for each problem. The best feasible design from each set is used for the main comparison tables.
 
 ## Results from 20 independent runs
 
@@ -11,13 +11,13 @@ This folder contains the numerical data used for the four truss benchmarks in th
 | 200-bar | 12 | 28,316.008693 | 31,178.402385 | 2,535.586807 | 37,985.128475 | 11,658 |
 | 72-bar | 2 | 392.584089 | 486.034273 | 163.404500 | 1,137.649288 | 2,735 |
 
-The `best_areas_truss*.csv` files contain the selected cross-sectional areas. The `best_history_truss*.csv` files give their convergence histories. The associated plots show the best feasible weight from the selected run alongside the median history of all 20 runs.
+The `best_areas_truss*.csv` files contain the selected cross-sectional areas. The `best_history_truss*.csv` files give their convergence histories. The PNG previews compare the selected run with the median of the 20 runs. To regenerate the article figures with quartile bands and enlarged final panels, run `python tools/reproduce_statistics.py` from the repository root.
 
 The `full_20_seed_MATLAB_run_data.zip` archive contains the original MATLAB outputs for all four problems. The full-precision data were retained for independent checking. File hashes are listed in `reference_manifest.json`.
 
 ## Feasibility checks
 
-The selected designs were analyzed independently with a NumPy-based truss finite element solver. The resulting weights, stresses, and displacements agree with the stored MATLAB responses for the adopted model definitions. See `independent_feasibility_verification.csv` for the checks for each load case.
+An independent NumPy finite element solver checked the 80 final designs across all 160 load cases. The [verification record](../../docs/VERIFICATION.md) describes the procedure. The resulting weights, stresses, and displacements agree with the stored MATLAB responses for the adopted model definitions. See `independent_feasibility_verification.csv` for the checks for each load case.
 
 In the 25-bar example, allowable compression stresses depend on the member group. In the 200-bar example, the adopted model has no displacement limit. Node 39 is at (600, 1080) in.
 

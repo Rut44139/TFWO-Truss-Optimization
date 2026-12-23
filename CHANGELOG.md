@@ -1,5 +1,14 @@
 # Changelog
 
+## 23 December 2026 · Accepted article
+
+- Replaced earlier draft examples with the four independently verified designs in the accepted article. The earlier design vectors failed one or more checks and remain in the Git history for traceability.
+- Synchronized all 63 area values in the MATLAB reference vectors, Python input files and result tables. The continuous design files now preserve the original MATLAB precision.
+- Regenerated the CSV and JSON case reports from the accepted designs. The off-catalogue test now uses a separate synthetic input.
+- Checked all 80 final designs and reproduced Table 8 and the four convergence plots from the archived results.
+- Preserved the optimizer, FE calculations and original run archive. The repository is public under the MIT License.
+
+
 ## Research implementation and benchmark revision
 
 The MATLAB program was organized around the four examples used in the manuscript. The earlier code was reviewed and the finite element, constraint, and optimization steps were separated into reusable functions.
@@ -24,6 +33,6 @@ The author supplied 20 MATLAB runs for each benchmark. Their outputs were preser
 
 - Reworked the README and accompanying notes for use by other researchers.
 - Added the MIT License and updated the citation metadata.
-- Kept the repository private while the manuscript and public release are being finalized.
+- Prepared the code and data for public distribution.
 
 The numerical MATLAB source and archived optimization results were not modified during the documentation and licensing update.

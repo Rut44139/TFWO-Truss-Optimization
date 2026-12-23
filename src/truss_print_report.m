@@ -4,7 +4,7 @@ fprintf('\n%s | design weight = %.6f lb | penalized fitness = %.6f\n',model.name
 if r.feasible
     fprintf('FEASIBLE under all %d load cases and discrete constraints.\n',model.nCases);
 else
-    fprintf('NOT VERIFIED AS FEASIBLE: max normalized violation = %.6g.\n',r.maxViolation);
+    fprintf('FAILED FEASIBILITY CHECK: max normalized violation = %.6g.\n',r.maxViolation);
 end
 if ~r.areasAllowed
     fprintf('WARNING: at least one area is not in the permitted discrete set.\n');

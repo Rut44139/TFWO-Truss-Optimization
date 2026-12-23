@@ -109,7 +109,8 @@ model.fixedNodes = [1 2 3 4];
 model.areaMin = 0.111;
 model.areaMax = 33.5;
 model.allowedAreas = [0.111 1.563 3.84 11.5 0.141 1.62 3.87 13.5 0.196 1.8 3.88 13.9 0.25 1.99 4.18 14.2 0.307 2.13 4.22 15.5 0.391 2.38 4.49 16 0.442 2.62 4.59 16.9 0.563 2.63 4.8 18.8 0.602 2.88 4.97 19.9 0.766 2.93 5.12 22 0.785 3.09 5.74 22.9 0.994 3.13 7.22 24.5 1 3.38 7.97 26.5 1.228 3.47 8.53 28 1.266 3.55 9.3 30 1.457 3.63 10.85 33.5];
-model.manuscriptAreas = [2.13 0.442 0.111 0.111 1.13 0.442 0.111 0.111 0.602 0.563 0.111 0.111 0.111 0.563 0.307 0.602]';
+% Accepted design from seed 2. This vector is used for verification only.
+model.manuscriptAreas = [1.62 0.563 0.111 0.111 1.457 0.563 0.111 0.111 0.563 0.602 0.111 0.111 0.196 0.442 0.442 0.563]';
 model.units = 'psi';
 model.loads = zeros(numel(model.nodes),1); % overwritten with Ndof-by-Ncases matrix
 % Standard two-load-case tower benchmark, in lb.
