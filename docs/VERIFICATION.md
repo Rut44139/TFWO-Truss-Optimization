@@ -1,6 +1,6 @@
 # Numerical verification · 23 December 2026
 
-**Verified against the accepted article and the archived MATLAB R2024b results.** The study by Su et al. was accepted by *Computation* under manuscript ID computation-4746287.
+**Verified against the accepted article and the archived MATLAB R2024b results.** The [article by Su et al. (2026)](https://doi.org/10.3390/computation0004746287) appeared in *Computation* (manuscript ID computation-4746287).
 
 ## What was checked
 

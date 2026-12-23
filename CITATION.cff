@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the associated research article when its publication details become available."
+message: "If you use this software in your research, please cite the article below."
 title: "Turbulent Flow of Water-Based Optimization for Truss Sizing"
 abstract: "MATLAB code and reference results for continuous and discrete truss sizing with a revised TFWO implementation."
 authors:
@@ -17,3 +17,21 @@ authors:
 repository-code: "https://github.com/Rut44139/TFWO-Truss-Optimization"
 license: MIT
 version: 0.1.1
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Su
+      given-names: Rut
+    - family-names: Khaing
+      given-names: Saw Thiri
+    - family-names: Pyone
+      given-names: Ei Cho
+    - family-names: Sukontasukkul
+      given-names: Piti
+    - family-names: Tangaramvong
+      given-names: Sawekchai
+  title: "Turbulent flow of water-based algorithm in structural truss optimization"
+  journal: "Computation"
+  year: 2026
+  doi: "10.3390/computation0004746287"
+  url: "https://doi.org/10.3390/computation0004746287"

@@ -6,7 +6,7 @@ The program combines turbulent flow of water-based optimization (TFWO) with a li
 
 The implementation builds on the truss-oriented TFWO formulation reported by Khaing et al. (2021). It includes corrections to the earlier MATLAB program and improvements to constraint checking and discrete section selection. These changes are described in [Algorithm notes](docs/ALGORITHM_LINEAGE.md).
 
-**Accepted for publication in *Computation*.** The numerical results were independently verified on 23 December 2026. The [verification record](docs/VERIFICATION.md) identifies the source data, tests and tolerances. The [verified designs](results/manuscript_reported_areas.csv) contain the full-precision values used for the accepted article.
+**Published in [*Computation* (2026)](https://doi.org/10.3390/computation0004746287).** The numerical results were independently verified on 23 December 2026. The [verification record](docs/VERIFICATION.md) identifies the source data, tests and tolerances. The [verified designs](results/manuscript_reported_areas.csv) contain the full-precision values reported in the study.
 
 ## Getting started
 
@@ -117,7 +117,11 @@ Results from this stochastic method can vary with the random seed. We therefore 
 
 ## Citation and license
 
-If you use the code in your research, please cite the associated article when its publication details become available. The [citation file](CITATION.cff) identifies the authors and will be updated with the final bibliographic information.
+If you use this code in your research, please cite the following article.
+
+R. Su, S. T. Khaing, E. C. Pyone, P. Sukontasukkul, and S. Tangaramvong (2026). Turbulent flow of water-based algorithm in structural truss optimization. *Computation*. [https://doi.org/10.3390/computation0004746287](https://doi.org/10.3390/computation0004746287)
+
+The [citation file](CITATION.cff) lists the article as the preferred citation and retains the software metadata.
 
 The code is provided under the [MIT License](LICENSE). Researchers may reuse and extend the implementation under these terms.
 
